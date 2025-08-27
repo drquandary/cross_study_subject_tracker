@@ -213,6 +213,12 @@ def test_import_csv():
     assert any('CSV User' in s.get('name', '') for s in items)
 
 
+def test_import_csv_missing_headers_returns_400():
+    bad_csv = "name,email\nNo Study,no@study.com\n"
+    r = client.post('/api/subjects/import-csv', json={'csv': bad_csv})
+    assert r.status_code == 400
+
+
 def test_exclusion_check():
     """Test exclusion rule checking."""
     # Create a subject with multiple study participations

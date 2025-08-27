@@ -84,7 +84,8 @@ curl -X POST http://localhost:8000/api/match \
   -d '{
     "name": "Alise Johnsn",
     "email": "alice@university.edu",
-    "min_score": 0.7
+    "min_score": 0.7,
+    "target_study_id": "fmri_study_b"  # optional: include exclusion summary
   }'
 ```
 
@@ -106,6 +107,15 @@ curl -X POST http://localhost:8000/api/match \
   "total_candidates": 1,
   "matching_algorithm": "rapidfuzz"
 }
+```
+
+#### Import Subjects via CSV
+```bash
+curl -X POST http://localhost:8000/api/subjects/import-csv \
+  -H "Content-Type: application/json" \
+  -d '{
+    "csv": "name,dob,email,phone,study_id\nCSV User,1999-09-09,csv@example.com,5550001111,csv_study\n"
+  }'
 ```
 
 ### Exclusion Rules
@@ -292,3 +302,11 @@ Test categories:
 - **Exclusion Rules** - Study limits, cooldown periods, family conflicts
 - **Database Operations** - CRUD operations, filtering, joins
 - **Integration** - End-to-end workflows
+
+## API Quick Reference
+
+- POST `/api/subjects/upsert`: Insert or update a subject (email or name+dob unique).
+- GET `/api/subjects`: List subjects with filters (study, status, paging).
+- POST `/api/match`: Fuzzy match by name/email/phone/DOB; optional `target_study_id` adds exclusion summary.
+- POST `/api/subjects/import-csv`: Bulk import subjects from CSV string.
+- POST `/api/check-exclusion`: Evaluate eligibility for enrollment in a new study.

@@ -1,0 +1,26 @@
+exclusion_rules:
+- condition: active_studies_count > 3
+  description: Maximum number of concurrent studies per subject
+  enabled: true
+  name: max_studies_per_subject
+- condition: days_since_last_completion < 30
+  description: Minimum days between study completions
+  enabled: true
+  name: cooldown_period
+- condition: age < 18 or age > 80
+  description: Age-based exclusions
+  enabled: false
+  name: age_restriction
+- condition: has_related_study_participation
+  description: Exclude if already in related study
+  enabled: true
+  name: study_family_exclusion
+study_families:
+  behavioral:
+  - attention_task
+  - memory_task
+  - language_task
+  neuroimaging:
+  - fmri_study_a
+  - fmri_study_b
+  - pet_study_c
