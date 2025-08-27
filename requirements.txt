@@ -3,3 +3,6 @@ uvicorn
 pandas
 pydantic
 pytest
+rapidfuzz
+pyyaml
+sqlalchemy
